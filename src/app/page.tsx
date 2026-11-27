@@ -20,7 +20,7 @@ export default function Home() {
         <SkillsSection />
         {/* <EducationSection /> */}
         <Projects />
-        <ExperienceSection />
+        {/* <ExperienceSection /> */}
         <Contact />
       </main>
       <Footer />
