@@ -341,9 +341,9 @@ export function ProjectDetailsPage({ project }: ProjectDetailsPageProps) {
             </a>
           )}
 
-          {project.githubUrl && (
+          {project.githubClientUrl ? (
             <a
-              href={project.githubUrl}
+              href={project.githubClientUrl}
               target='_blank'
               rel='noreferrer'
               className={cn(
@@ -356,6 +356,51 @@ export function ProjectDetailsPage({ project }: ProjectDetailsPageProps) {
               <GithubIcon className='mr-2 size-4' />
               Client Repository
             </a>
+          ) : (
+            <button
+              type='button'
+              disabled
+              className={cn(
+                buttonVariants({
+                  variant: 'aqua-outline',
+                  size: 'lg',
+                })
+              )}
+            >
+              <GithubIcon className='mr-2 size-4' />
+              Client Repository
+            </button>
+          )}
+
+          {project.githubServerUrl ? (
+            <a
+              href={project.githubServerUrl}
+              target='_blank'
+              rel='noreferrer'
+              className={cn(
+                buttonVariants({
+                  variant: 'aqua-outline',
+                  size: 'lg',
+                })
+              )}
+            >
+              <GithubIcon className='mr-2 size-4' />
+              Server Repository
+            </a>
+          ) : (
+            <button
+              type='button'
+              disabled
+              className={cn(
+                buttonVariants({
+                  variant: 'aqua-outline',
+                  size: 'lg',
+                })
+              )}
+            >
+              <GithubIcon className='mr-2 size-4' />
+              Server Repository
+            </button>
           )}
         </div>
       </motion.section>

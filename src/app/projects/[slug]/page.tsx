@@ -24,7 +24,7 @@ export async function generateMetadata({
   const { slug } = await params
   const project = projectDetails[slug]
 
-  if (!project) {
+  if (!projects.some((item) => item.slug === slug) || !project) {
     return {
       title: 'Project Not Found',
     }
@@ -40,7 +40,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
   const { slug } = await params
   const project = projectDetails[slug]
 
-  if (!project) {
+  if (!projects.some((item) => item.slug === slug) || !project) {
     notFound()
   }
 
